@@ -1,0 +1,149 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>खेलो और सीखो – 100 लेवल</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6e0;--card:#fff;--ink:#2b2350;--mut:#6d6790;--pri:#6c4cf1;--ok:#1fa971;--bad:#e5484d;--line:#eadfc6;--cell:#f1ecf9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#17132b;--card:#241e42;--ink:#f3efff;--mut:#a9a2d0;--pri:#9a82ff;--line:#38305f;--cell:#2e2753}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#17132b;--card:#241e42;--ink:#f3efff;--mut:#a9a2d0;--pri:#9a82ff;--line:#38305f;--cell:#2e2753}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Baloo 2','Noto Sans Devanagari',system-ui,sans-serif;font-size:18px;min-height:100%}
+#app{max-width:520px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:30px;margin:6px 0 2px;font-weight:800}h2{font-size:22px;margin:10px 0 6px}
+p{margin:0 0 10px;color:var(--mut)}
+.bar{display:flex;align-items:center;gap:8px;margin-bottom:10px}.bar .sp{flex:1}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:99px;padding:2px 12px;font-weight:700;font-size:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:16px;padding:10px 18px;font-weight:800;font-size:18px;width:100%;margin-top:10px}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.back{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:2px 12px;font-weight:800}
+.grid{display:grid;gap:10px}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.cls{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:14px 0;font-size:24px;font-weight:800}
+.sub{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:3px solid var(--line);border-left:10px solid var(--c);border-radius:18px;padding:10px 14px;margin-bottom:10px;font-weight:800;font-size:20px}
+.sub small{display:block;font-weight:500;color:var(--mut);font-size:14px}.sub .em{font-size:32px}
+.lv{aspect-ratio:1;border-radius:16px;border:3px solid var(--line);background:var(--card);font-weight:800;font-size:20px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.lv small{font-size:11px;letter-spacing:1px}.lv.cur{border-color:var(--c);background:var(--c);color:#fff}.lv.done{border-color:var(--ok)}.lv:disabled{opacity:.45;cursor:default}
+.tier{margin:14px 0 6px;font-weight:800;color:var(--mut);font-size:15px}
+.prog{height:12px;background:var(--cell);border-radius:9px;overflow:hidden;margin:6px 0 14px}.prog i{display:block;height:100%;background:var(--c);transition:width .3s}
+.q{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:18px;font-size:24px;font-weight:800;text-align:center;margin-bottom:12px;min-height:90px;display:flex;align-items:center;justify-content:center}
+.opt{display:block;width:100%;background:var(--card);border:3px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;font-size:22px;font-weight:700}
+.opt.ok{border-color:var(--ok);background:var(--ok);color:#fff}.opt.bad{border-color:var(--bad);background:var(--bad);color:#fff}
+.big{font-size:64px;text-align:center;margin:10px 0}.c{text-align:center}
+.pal{display:flex;gap:8px;justify-content:center;margin:10px 0;flex-wrap:wrap}.pal button{width:36px;height:36px;border-radius:50%;border:3px solid var(--line)}.pal button.on{border-color:var(--ink);transform:scale(1.15)}
+svg{width:100%;max-width:340px;display:block;margin:0 auto}svg path,svg circle{stroke:var(--ink);stroke-width:1;cursor:pointer}
+</style></head><body><div id="app"></div>
+<script>
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+const SUBS=[{id:'a',n:'अक्षर पहचान',d:'स्वर, व्यंजन, मात्रा, A–Z',e:'🔤',c:'#ef6a3f'},{id:'b',n:'गिनती और जोड़',d:'गिनो, जोड़ो, घटाओ',e:'🔢',c:'#3b82f6'},{id:'c',n:'जानवर और उनकी आवाज़',d:'कौन क्या बोलता है',e:'🐶',c:'#16a34a'},{id:'d',n:'आकार और रंग पहचान',d:'आकृतियाँ, रंग, रंग मिलाना',e:'🔺',c:'#d98a06'},{id:'e',n:'शब्द बनाओ',d:'टुकड़े जोड़ो, खाली जगह भरो',e:'🧱',c:'#0ea5c4'},{id:'f',n:'गणित का चैंपियन',d:'पहाड़े, भाग, भिन्न, प्रतिशत, BODMAS',e:'🏆',c:'#2563eb'},{id:'g',n:'दिमागी पहेली',d:'श्रृंखला, वर्गीकरण, तर्क',e:'🧠',c:'#a855f7'},{id:'h',n:'Reasoning और Puzzle',d:'सादृश्य, कोड, दिशा, Escape Room',e:'🔐',c:'#ec4899'}];
+let S={cls:0,pts:0,prog:{}};try{S=Object.assign(S,JSON.parse(localStorage.getItem('sk1')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('sk1',JSON.stringify(S))}catch(e){}};
+let sub=null,lvl=1,Q=[],qi=0,ok=0,col='#ef4444',cells=0,filled=0;
+const pk=a=>a[R(0,a.length-1)],w3=(a,x)=>sh(a.filter(y=>y!==x)).slice(0,3),rng=(f,n)=>sh([...Array(n)].map((_,i)=>f(i+1)));
+const B=t=>t.trim().split('\n').map(l=>l.split('|'));
+const mk=(q,c,w)=>{const o=sh([c,...w]);return{q,o,a:o.indexOf(c)}};
+const nums=(c,x=[])=>{const s=new Set(x.filter(v=>v!==c&&v>=0));while(s.size<3){const v=c+R(-6,6);if(v!==c&&v>=0)s.add(v)}return[c,[...s].slice(0,3)]};
+const bg=(t,x)=>`<span>${t}<br><b style="font-size:64px;line-height:1.1">${x}</b></span>`;
+const VN=[...'अआइईउऊएऐओऔकखगघचछजझटठडढतथदधनपफबभमयरलवशषसह'],VW=VN.slice(0,10),CO=VN.slice(10),EN=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'],MT=[...'ािीुूेैोौ'];
+const gL=d=>{const t=d<20?0:d<40?1:d<60?2:d<80?3:4;
+if(t==0){const s=Math.random()<.5?EN:VN,y=pk(s);return mk(bg('इस अक्षर को पहचानो:',y),y,w3(s,y))}
+if(t==1){const s=Math.random()<.4?EN:VN,i=R(0,s.length-2);return mk(`“${s[i]}” के बाद कौन सा अक्षर आता है?`,s[i+1],w3(s,s[i+1]))}
+if(t==2){const x=pk(VN),r=VW.includes(x)?'स्वर':'व्यंजन';return mk(`“${x}” क्या है?`,r,[r=='स्वर'?'व्यंजन':'स्वर','मात्रा','अंक'])}
+if(t==3){const c=pk(CO.slice(0,24)),m=pk(MT);return mk(bg('जोड़ो:',`${c} + ${m}`),c+m,w3(MT,m).map(x=>c+x))}
+const i=R(0,VN.length-3);return mk(`“${VN[i]}” और “${VN[i+2]}” के बीच कौन सा अक्षर आता है?`,VN[i+1],sh(VN.filter(x=>![VN[i],VN[i+1],VN[i+2]].includes(x))).slice(0,3))};
+const FR=['🍎','🍌','🍇','🐟','⭐','🎈','🚗','🌸'];
+const gC=d=>{const e=pk(FR);
+if(d<35){const n=R(1,Math.min(12,3+d/4|0)),[c,w]=nums(n);return mk(bg('कितने हैं?',e.repeat(n)),c,w.map(v=>v||n+7))}
+if(d<65){const a=R(1,2+d/12|0),b=R(1,2+d/12|0),[c,w]=nums(a+b);return mk(`${e.repeat(a)} + ${e.repeat(b)} = ?`,c,w)}
+if(d<85){let a=R(10,60),b=R(5,39);if(Math.random()<.5){const[c,w]=nums(a+b);return mk(`${a} + ${b} = ?`,c,w)}if(a<b)[a,b]=[b,a];const[c,w]=nums(a-b);return mk(`${a} − ${b} = ?`,c,w)}
+const a=R(100,500),b=R(50,400),[c,w]=nums(a+b);return mk(`${a} + ${b} = ?`,c,w)};
+const AN=[['🐶','कुत्ता','भौं-भौं','घरेलू जानवर'],['🐱','बिल्ली','म्याऊँ','घरेलू जानवर'],['🐄','गाय','म्मा','घरेलू जानवर'],['🐴','घोड़ा','हिनहिनाना','घरेलू जानवर'],['🐐','बकरी','में-में','घरेलू जानवर'],['🐓','मुर्गा','कुकड़ू-कूँ','पक्षी'],['🦆','बतख','क्वैक-क्वैक','पक्षी'],['🦜','तोता','टें-टें','पक्षी'],['🐦','कोयल','कुहू-कुहू','पक्षी'],['🦁','शेर','दहाड़','जंगली जानवर'],['🐘','हाथी','चिंघाड़','जंगली जानवर'],['🐒','बंदर','खी-खी','जंगली जानवर'],['🐍','साँप','फुफकार','जंगली जानवर'],['🐸','मेंढक','टर्र-टर्र','जलीय/उभयचर जीव']],HB=['घरेलू जानवर','जंगली जानवर','पक्षी','जलीय/उभयचर जीव'];
+const gA=d=>{const p=pk(AN);
+if(d<35)return mk(`${p[0]} की आवाज़ क्या है?`,p[2],w3(AN.map(x=>x[2]),p[2]));
+if(d<65||Math.random()<.4)return mk(`“${p[2]}” आवाज़ कौन करता है?`,p[0]+' '+p[1],w3(AN,p).map(x=>x[0]+' '+x[1]));
+return mk(`${p[0]} ${p[1]} किस समूह में आता है?`,p[3],w3(HB,p[3]))};
+const COL=[['लाल','#e53935'],['नीला','#1e88e5'],['हरा','#43a047'],['पीला','#fdd835'],['नारंगी','#fb8c00'],['बैंगनी','#8e24aa'],['गुलाबी','#ec407a'],['भूरा','#795548'],['काला','#212121']],SH=[['वृत्त',0],['त्रिभुज',3],['वर्ग',4],['पंचभुज',5],['षट्भुज',6],['अष्टभुज',8]],MX=[['लाल + पीला','नारंगी'],['नीला + पीला','हरा'],['लाल + नीला','बैंगनी'],['लाल + सफ़ेद','गुलाबी']];
+const sv=(n,c)=>{let s;if(!n)s=`<circle cx="40" cy="40" r="34" fill="${c}"/>`;else s=`<polygon fill="${c}" points="${[...Array(n)].map((_,i)=>{const a=-Math.PI/2+Math.PI/n+i*2*Math.PI/n;return(40+36*Math.cos(a)).toFixed(1)+','+(40+36*Math.sin(a)).toFixed(1)}).join(' ')}"/>`;return`<svg viewBox="0 0 80 80" style="width:90px;height:90px">${s}</svg>`};
+const gD=d=>{const c=pk(COL),s=pk(SH),s2=pk(SH.slice(1));
+if(d<30)return mk(bg('यह कौन सा रंग है?',sv(0,c[1])),c[0],w3(COL.map(x=>x[0]),c[0]));
+if(d<55)return mk(bg('यह कौन सा आकार है?',sv(s[1],c[1])),s[0],w3(SH.map(x=>x[0]),s[0]));
+if(d<80)return mk(bg('इस आकार की कितनी भुजाएँ हैं?',sv(s2[1],c[1])),s2[1],w3(SH.slice(1).map(x=>x[1]),s2[1]));
+if(Math.random()<.5){const m=pk(MX);return mk(`${m[0]} = ?`,m[1],w3(MX.map(x=>x[1]),m[1]))}
+return mk(bg('इस आकार में कितने कोने हैं?',sv(s2[1],c[1])),s2[1],w3(SH.slice(1).map(x=>x[1]),s2[1]))};
+const PT=[['हा','थी','🐘'],['से','ब','🍎'],['मछ','ली','🐟'],['के','ला','🍌'],['कु','त्ता','🐶'],['चाँ','द','🌙'],['ता','रा','⭐'],['तो','ता','🦜'],['अं','गूर','🍇'],['प','तंग','🪁'],['क','छुआ','🐢'],['शे','र','🦁'],['फू','ल','🌸'],['पे','ड़','🌳']],EW=['CAT','DOG','SUN','BALL','FISH','TREE','APPLE','HOUSE','ORANGE','ELEPHANT','BANANA','COMPUTER'];
+const gB=d=>{const p=pk(PT);
+if(d<45)return mk(`${p[2]}  ${p[0]} + ?<br>शब्द पूरा करो`,p[1],w3(PT.map(x=>x[1]),p[1]));
+if(d<75)return mk(`“${p[1]}” + “${p[0]}” से कौन सा शब्द बनेगा?`,p[0]+p[1],w3(PT,p).map(x=>x[0]+x[1]));
+const E=pk(EW.slice(0,Math.min(12,3+(d-70)/2.5|0))),i=R(0,E.length-1),L=E[i];return mk(`${E.slice(0,i)}_${E.slice(i+1)}<br>खाली जगह में कौन सा अक्षर?`,L,w3(EN,L))};
+const gF=d=>{const t=pk(d<15?[0]:d<30?[0,1]:d<50?[1,2]:d<65?[2,3]:d<80?[3,4,5]:[4,5,5]);
+if(t==0){const a=R(2,Math.min(12,3+d/2|0)),b=R(1,10),[c,w]=nums(a*b,[a*b+a,a*b-a]);return mk(`${a} × ${b} = ?`,c,w)}
+if(t==1){const b=R(2,12),a=b*R(2,12),[c,w]=nums(a/b);return mk(`${a} ÷ ${b} = ?`,c,w)}
+if(t==2){const a=R(11,12+d),b=R(3,9),[c,w]=nums(a*b);return mk(`${a} × ${b} = ?`,c,w)}
+if(t==3){if(Math.random()<.5){const n=R(5,15),x=R(1,n-3),y=R(1,n-x-1),f=v=>v+'/'+n,c=f(x+y);return mk(`${x}/${n} + ${y}/${n} = ?`,c,[...new Set([x+y+1,x*y,x+y+2,x+y+3].filter(v=>v!==x+y))].slice(0,3).map(f))}
+const b=R(2,6),m=b*R(2,12),a=R(1,b-1),[c,w]=nums(m/b*a);return mk(`${m} का ${a}/${b} = ?`,c,w)}
+if(t==4){const p=R(1,9)*10,m=R(2,10)*10,[c,w]=nums(p*m/100);return mk(`${m} का ${p}% = ?`,c,w)}
+const a=R(2,9),b=R(2,9),c=R(2,9),f=pk(d<88?[0,1]:[0,1,2]);
+if(f==0){const[x,w]=nums(a+b*c,[(a+b)*c]);return mk(`BODMAS: ${a} + ${b} × ${c} = ?`,x,w)}
+if(f==1){const e=R(1,a+b),[x,w]=nums((a+b)*c-e,[a+b*c-e]);return mk(`BODMAS: (${a} + ${b}) × ${c} − ${e} = ?`,x,w)}
+const k=R(2,9),g=R(2,5),[x,w]=nums(a+b*c-k,[(a+b)*c-k,a+b*c-k*g]);return mk(`BODMAS: ${a} + ${b} × ${c} − ${k*g} ÷ ${g} = ?`,x,w)};
+const ser=(d,pre='')=>{const t=d<35?0:d<55?R(0,1):d<75?R(0,2):R(0,3);let s,c;
+if(t==0){const a=R(1,20),k=R(2,9+d/10|0);s=[0,1,2,3,4].map(i=>a+i*k);c=a+5*k}
+else if(t==1){const a=R(1,4),r=R(2,3);s=[0,1,2,3].map(i=>a*r**i);c=a*r**4}
+else if(t==2){const k=R(1,7);s=[0,1,2,3].map(i=>(k+i)**2);c=(k+4)**2}
+else{const a=R(2,5),b=R(6,9);let v=R(1,9);s=[v];for(let i=0;i<4;i++){v+=i%2?b:a;s.push(v)}c=v+a}
+const[cc,w]=nums(c);return mk(`${pre}श्रृंखला: ${s.join(', ')}, ?`,cc,w)};
+const E8=['🔴','🔵','🟢','🟡','⭐','🌙','❤️','🔺'],OD=[['🍎','🍌','🍇','🍊'],['🐶','🐱','🐄','🐐'],['🚗','🚌','🚂','🚲'],['⚽','🏏','🏀','🎾'],['🌹','🌻','🌸','🌼']],NM=['राम','सीता','गीता','मोहन','रीता','अमन'],DY=['सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार','रविवार'],PR=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47];
+const shS=d=>{const[a,b,c]=sh(E8);if(d<40)return mk(`${[a,b,a,b,a].join(' ')} ?`,b,w3(E8,b));
+if(d<70){const p=Math.random()<.5?[a,a,b]:[a,b,c],L=p.length,s=[...Array(7)].map((_,i)=>p[i%L]);return mk(`${s.join(' ')} ?`,p[7%L],w3(E8,p[7%L]))}
+const n=R(1,3+(d-70)/10|0),f=k=>a.repeat(k);return mk(`${[0,1,2].map(i=>f(n+i)).join('  ')}  ?`,f(n+3),[f(n+2),f(n+4),f(n+1)])};
+const cls=d=>{if(d<40){const[g,h]=sh(OD),o=h[0];return mk(`बेमेल कौन है?<br>${sh([...g.slice(0,3),o]).join(' ')}`,o,g.slice(0,3))}
+const t=R(0,d>70?3:1),q='बेमेल संख्या चुनो:<br>',k=R(3,9);
+if(t==0){const o=R(0,1),a=rng(i=>2*i+o,15).slice(0,3),x=2*R(1,15)+1-o;return mk(q+sh([...a,x]).join(', '),x,a)}
+if(t==1){const a=rng(i=>k*i,12).slice(0,3),x=k*R(1,12)+R(1,k-1);return mk(`${q}${sh([...a,x]).join(', ')}<br>(${k} के पहाड़े से)`,x,a)}
+if(t==2){const a=rng(i=>i*i,12).slice(0,3);let x=R(10,150);if(Math.sqrt(x)%1==0)x++;return mk(q+sh([...a,x]).join(', ')+'<br>(वर्ग संख्याएँ)',x,a)}
+const a=sh(PR).slice(0,3),x=pk([9,15,21,25,27,33,35,39,45,49,51]);return mk(q+sh([...a,x]).join(', ')+'<br>(अभाज्य संख्याएँ)',x,a)};
+const lg=d=>{if(Math.random()<.6){const[x,y,z]=sh(NM);return mk(`${x}, ${y} से लंबा है। ${y}, ${z} से लंबा है। सबसे छोटा कौन?`,z,[x,y,pk(NM.filter(n=>![x,y,z].includes(n)))])}
+const i=R(0,6),k=R(2,5+d/10|0),r=DY[(i+k)%7];return mk(`आज ${DY[i]} है। ${k} दिन बाद कौन सा दिन होगा?`,r,w3(DY,r))};
+const gP=d=>{const t=pk(d<25?[1,2]:d<50?[0,1,2]:[0,1,2,3]);return t==0?ser(d):t==1?shS(d):t==2?cls(d):lg(d)};
+const AB=B(`पक्षी : उड़ना :: मछली : ?|तैरना|दौड़ना|चलना|उड़ना
+आँख : देखना :: कान : ?|सुनना|बोलना|खाना|सूँघना
+चाँद : रात :: सूरज : ?|दिन|शाम|तारा|बादल
+कलम : लिखना :: चाकू : ?|काटना|सिलना|धोना|पढ़ना
+बीज : पौधा :: अंडा : ?|चूज़ा|पेड़|फल|दूध
+डॉक्टर : अस्पताल :: शिक्षक : ?|विद्यालय|बाज़ार|खेत|थाना
+हाथ : दस्ताना :: पैर : ?|जूता|टोपी|कमीज़|चश्मा
+दूध : दही :: आटा : ?|रोटी|चीनी|पानी|नमक
+घड़ी : समय :: थर्मामीटर : ?|तापमान|भार|दूरी|गति
+किलोग्राम : भार :: मीटर : ?|लंबाई|समय|ताप|आयतन
+भारत : दिल्ली :: जापान : ?|टोक्यो|बीजिंग|सियोल|ओसाका
+मेंढक : टर्र-टर्र :: शेर : ?|दहाड़|म्याऊँ|भौं-भौं|कुकड़ू-कूँ`);
+const DR=['उत्तर','पूर्व','दक्षिण','पश्चिम'];
+const gQ=d=>{const t=pk(d<25?[0]:d<45?[0,2]:d<65?[0,1,2,3]:[0,1,2,3,4,4]);
+if(t==0){const i=Math.max(0,Math.min(AB.length-1,Math.round(d/100*(AB.length-1))+R(-2,2))),r=AB[i];return mk(r[0],r[1],r.slice(2))}
+if(t==1){const L=[...Array(R(2,2+d/25|0))].map(()=>String.fromCharCode(R(65,65+Math.min(25,4+d/4|0)))),s=L.reduce((a,c)=>a+c.charCodeAt(0)-64,0),[c,w]=nums(s);return mk(`यदि A=1, B=2, C=3 … तो ${L.join('')} के अंकों का योग क्या है?`,c,w)}
+if(t==2){let v=0;const x=[...Array(R(1,2+d/35|0))].map(()=>{const r=Math.random()<.5;v+=r?1:-1;return r?'दाएँ':'बाएँ'});return mk(`तुम उत्तर की ओर मुँह करके खड़े हो। तुम ${x.join(', फिर ')} मुड़ते हो। अब मुँह किस दिशा में है?`,DR[(v%4+4)%4],w3(DR,DR[(v%4+4)%4]))}
+if(t==3)return ser(d,'🔐 ताला खोलो! ');
+const x=R(2,12),k=R(2,9),c0=R(1,20),[c,w]=nums(x);return mk(`🔐 कोड: मैं एक संख्या हूँ। मुझे ${k} से गुणा करके ${c0} जोड़ो तो ${k*x+c0} मिलता है। मैं कौन हूँ?`,c,w)};
+const G={a:gL,b:gC,c:gA,d:gD,e:gB,f:gF,g:gP,h:gQ};
+const dif=()=>Math.min(100,Math.round(lvl+(S.cls-1)*6));
+const P=()=>(S.prog['v2'+S.cls+sub.id]=S.prog['v2'+S.cls+sub.id]||{u:1,s:{}});
+function gen(){const k=S.cls+sub.id,sn=(window.SN=window.SN||{}),old=sn[k]=sn[k]||new Set(),cur=new Set(),out=[];for(let i=0;i<10;i++){const d=Math.min(100,dif()+i);let q,t=0;do{q=G[sub.id](d);t++}while((cur.has(q.q)||(old.has(q.q)&&t<40))&&t<80);cur.add(q.q);old.add(q.q);out.push(q)}if(old.size>300)old.clear();return out}
+const tb=(back,t)=>`<div class="bar">${back?`<button class="back" onclick="${back}">←</button>`:''}<b>${t||''}</b><span class="sp"></span>${S.cls?`<span class="chip">कक्षा ${S.cls}</span>`:''}<span class="chip">⭐ ${S.pts}</span></div>`;
+const A=h=>document.getElementById('app').innerHTML=h,go=()=>{window.scrollTo(0,0)};
+function home(){go();A(`${tb()}<h1>🎓 खेलो और सीखो</h1><p>अपनी कक्षा चुनो और हर विषय के 100 लेवल पार करो!</p><div class="grid g4">${[1,2,3,4,5,6,7,8].map(c=>`<button class="cls" onclick="S.cls=${c};save();subs()">${c}</button>`).join('')}</div>`)}
+function subs(){go();A(`${tb('home()','विषय चुनो')}<p>हर विषय में लेवल 1 (आसान) से 100 (कठिन) तक।</p>${SUBS.map((s,i)=>{sub=s;const p=P(),n=Object.keys(p.s).length;return`<button class="sub" style="--c:${s.c}" onclick="sub=SUBS[${i}];map()"><span class="em">${s.e}</span><span>${s.n}<small>${s.d}</small><small>${n}/100 लेवल पूरे</small></span></button>`}).join('')}`)}
+function map(){go();const p=P(),tn=['आसान','मध्यम','कठिन'];let h=tb('subs()',sub.e+' '+sub.n);
+for(let g=0;g<10;g++){h+=`<div class="tier">लेवल ${g*10+1}–${g*10+10} · ${tn[Math.min(2,g*10/34|0)]}</div><div class="grid g5" style="--c:${sub.c}">`;
+for(let i=g*10+1;i<=g*10+10;i++){const st=p.s[i],lock=i>p.u;h+=`<button class="lv ${i==p.u?'cur':st?'done':''}" ${lock?'disabled':''} onclick="play(${i})">${lock?'🔒':i}${st?`<small>${'★'.repeat(st)}</small>`:''}</button>`}h+='</div>'}A(h)}
+function play(l){lvl=l;qi=0;ok=0;Q=gen();ask()}
+function ask(){go();const q=Q[qi];A(`${tb('map()',`लेवल ${lvl} · सवाल ${qi+1}/10`)}<div class="prog" style="--c:${sub.c}"><i style="width:${qi*10}%"></i></div><div class="q">${q.q}</div>${q.o.map((o,i)=>`<button class="opt" onclick="pick(${i},this)">${o}</button>`).join('')}<div id="nx"></div>`)}
+function pick(i,b){const q=Q[qi],bs=document.querySelectorAll('.opt');bs.forEach(x=>x.disabled=true);bs[q.a].classList.add('ok');
+if(i==q.a){ok++;S.pts+=10;save();document.getElementById('nx').innerHTML=`<p class="c">⭐ शाबाश! +10 अंक</p><button class="btn" onclick="nxt()">आगे</button>`}else{b.classList.add('bad');document.getElementById('nx').innerHTML=`<p class="c">सही उत्तर हरे रंग में है।</p><button class="btn" onclick="nxt()">आगे</button>`}}
+function nxt(){qi++;qi<10?ask():fin(ok>=9?3:ok>=8?2:ok>=7?1:0)}
+function fin(st){go();const p=P(),pass=st>0;let msg='';if(pass){p.s[lvl]=Math.max(p.s[lvl]||0,st);if(lvl==p.u&&p.u<100){p.u++;msg=`🔓 लेवल ${p.u} खुल गया!`}S.pts+=st*5;save()}
+A(`${tb('map()','नतीजा')}<div class="big">${pass?'🏆':'💪'}</div><h2 class="c">${`${ok}/10 सही`}</h2><div class="big" style="margin:0">${'⭐'.repeat(st)||'—'}</div><p class="c">${pass?msg||(lvl==100?'तुमने सारे 100 लेवल जीत लिए! 🎉':'बढ़िया!'):'अगला लेवल खोलने के लिए कम से कम 7 सही चाहिए। फिर कोशिश करो!'}</p>${pass&&lvl<100?`<button class="btn" onclick="play(${lvl+1})">अगला लेवल →</button>`:''}<button class="btn alt" onclick="play(${lvl})">दोबारा खेलो</button><button class="btn alt" onclick="map()">लेवल मैप</button>`)}
+const PAL=['#ef4444','#f97316','#facc15','#22c55e','#06b6d4','#3b82f6','#a855f7','#ec4899','#92400e'];
+function colour(){go();const rings=1+((lvl-1)/25|0),N=6+((lvl-1)/10|0),st=120/rings,pt=(r,a)=>(150+r*Math.cos(a)).toFixed(1)+' '+(150+r*Math.sin(a)).toFixed(1);let s='',i=0;
+s+=`<circle data-i="${i++}" cx="150" cy="150" r="28" fill="var(--cell)" onclick="paint(this)"/>`;
+for(let k=0;k<rings;k++){const r1=28+k*st,r2=r1+st;for(let j=0;j<N;j++){const a1=j*2*Math.PI/N-Math.PI/2,a2=(j+1)*2*Math.PI/N-Math.PI/2;s+=`<path data-i="${i++}" fill="var(--cell)" onclick="paint(this)" d="M${pt(r2,a1)} A${r2} ${r2} 0 0 1 ${pt(r2,a2)} L${pt(r1,a2)} A${r1} ${r1} 0 0 0 ${pt(r1,a1)}Z"/>`}}
+cells=i;filled=0;A(`${tb('map()',`🎨 लेवल ${lvl}`)}<p class="c">रंग चुनो और हर हिस्से पर टैप करो (<span id="fc">0</span>/${cells})</p><svg viewBox="0 0 300 300">${s}</svg><div class="pal">${PAL.map(c=>`<button style="background:${c}" class="${c==col?'on':''}" onclick="col='${c}';document.querySelectorAll('.pal button').forEach(b=>b.classList.toggle('on',b.style.background&&b===this))"></button>`).join('')}</div><div id="nx"></div>`)}
+function paint(e){if(!e.dataset.d){e.dataset.d=1;filled++;document.getElementById('fc').textContent=filled}e.style.fill=col;if(filled==cells)document.getElementById('nx').innerHTML=`<button class="btn" onclick="S.pts+=40;ok=10;fin(3)">चित्र पूरा! ⭐⭐⭐</button>`}
+home();
+</script></body></html>
