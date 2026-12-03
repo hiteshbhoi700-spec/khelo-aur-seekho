@@ -6,65 +6,65 @@
 :root[data-theme="dark"]{color-scheme:dark;--bg:#17132b;--card:#241e42;--ink:#f3efff;--mut:#a9a2d0;--pri:#9a82ff;--line:#38305f;--cell:#2e2753}
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:'Baloo 2','Noto Sans Devanagari',system-ui,sans-serif;font-size:18px;min-height:100%}
-#app{max-width:520px;margin:0 auto;padding:14px 14px 40px}
-h1{font-size:30px;margin:6px 0 2px;font-weight:800}h2{font-size:22px;margin:10px 0 6px}
-p{margin:0 0 10px;color:var(--mut)}
-.bar{display:flex;align-items:center;gap:8px;margin-bottom:10px}.bar .sp{flex:1}
-.chip{background:var(--card);border:2px solid var(--line);border-radius:99px;padding:2px 12px;font-weight:700;font-size:16px}
-button{font:inherit;color:inherit;cursor:pointer}
-.btn{background:var(--pri);color:#fff;border:0;border-radius:16px;padding:10px 18px;font-weight:800;font-size:18px;width:100%;margin-top:10px}
-.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
-.back{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:2px 12px;font-weight:800}
-.grid{display:grid;gap:10px}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
-.cls{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:14px 0;font-size:24px;font-weight:800}
-.sub{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:3px solid var(--line);border-left:10px solid var(--c);border-radius:18px;padding:10px 14px;margin-bottom:10px;font-weight:800;font-size:20px}
-.sub small{display:block;font-weight:500;color:var(--mut);font-size:14px}.sub .em{font-size:32px}
-.lv{aspect-ratio:1;border-radius:16px;border:3px solid var(--line);background:var(--card);font-weight:800;font-size:20px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.lv small{font-size:11px;letter-spacing:1px}.lv.cur{border-color:var(--c);background:var(--c);color:#fff}.lv.done{border-color:var(--ok)}.lv:disabled{opacity:.45;cursor:default}
-.tier{margin:14px 0 6px;font-weight:800;color:var(--mut);font-size:15px}
-.prog{height:12px;background:var(--cell);border-radius:9px;overflow:hidden;margin:6px 0 14px}.prog i{display:block;height:100%;background:var(--c);transition:width .3s}
-.q{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:18px;font-size:24px;font-weight:800;text-align:center;margin-bottom:12px;min-height:90px;display:flex;align-items:center;justify-content:center}
-.opt{display:block;width:100%;background:var(--card);border:3px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;font-size:22px;font-weight:700}
-.opt.ok{border-color:var(--ok);background:var(--ok);color:#fff}.opt.bad{border-color:var(--bad);background:var(--bad);color:#fff}
-.big{font-size:64px;text-align:center;margin:10px 0}.c{text-align:center}
-.pal{display:flex;gap:8px;justify-content:center;margin:10px 0;flex-wrap:wrap}.pal button{width:36px;height:36px;border-radius:50%;border:3px solid var(--line)}.pal button.on{border-color:var(--ink);transform:scale(1.15)}
-svg{width:100%;max-width:340px;display:block;margin:0 auto}svg path,svg circle{stroke:var(--ink);stroke-width:1;cursor:pointer}
-</style></head><body><div id="app"></div>
-<script>
-const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
-const SUBS=[{id:'a',n:'अक्षर पहचान',d:'स्वर, व्यंजन, मात्रा, A–Z',e:'🔤',c:'#ef6a3f'},{id:'b',n:'गिनती और जोड़',d:'गिनो, जोड़ो, घटाओ',e:'🔢',c:'#3b82f6'},{id:'c',n:'जानवर और उनकी आवाज़',d:'कौन क्या बोलता है',e:'🐶',c:'#16a34a'},{id:'d',n:'आकार और रंग पहचान',d:'आकृतियाँ, रंग, रंग मिलाना',e:'🔺',c:'#d98a06'},{id:'e',n:'शब्द बनाओ',d:'टुकड़े जोड़ो, खाली जगह भरो',e:'🧱',c:'#0ea5c4'},{id:'f',n:'गणित का चैंपियन',d:'पहाड़े, भाग, भिन्न, प्रतिशत, BODMAS',e:'🏆',c:'#2563eb'},{id:'g',n:'दिमागी पहेली',d:'श्रृंखला, वर्गीकरण, तर्क',e:'🧠',c:'#a855f7'},{id:'h',n:'Reasoning और Puzzle',d:'सादृश्य, कोड, दिशा, Escape Room',e:'🔐',c:'#ec4899'}];
-let S={cls:0,pts:0,prog:{}};try{S=Object.assign(S,JSON.parse(localStorage.getItem('sk1')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('sk1',JSON.stringify(S))}catch(e){}};
-let sub=null,lvl=1,Q=[],qi=0,ok=0,col='#ef4444',cells=0,filled=0;
-const pk=a=>a[R(0,a.length-1)],w3=(a,x)=>sh(a.filter(y=>y!==x)).slice(0,3),rng=(f,n)=>sh([...Array(n)].map((_,i)=>f(i+1)));
-const B=t=>t.trim().split('\n').map(l=>l.split('|'));
-const mk=(q,c,w)=>{const o=sh([c,...w]);return{q,o,a:o.indexOf(c)}};
-const nums=(c,x=[])=>{const s=new Set(x.filter(v=>v!==c&&v>=0));while(s.size<3){const v=c+R(-6,6);if(v!==c&&v>=0)s.add(v)}return[c,[...s].slice(0,3)]};
-const bg=(t,x)=>`<span>${t}<br><b style="font-size:64px;line-height:1.1">${x}</b></span>`;
-const VN=[...'अआइईउऊएऐओऔकखगघचछजझटठडढतथदधनपफबभमयरलवशषसह'],VW=VN.slice(0,10),CO=VN.slice(10),EN=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'],MT=[...'ािीुूेैोौ'];
-const gL=d=>{const t=d<20?0:d<40?1:d<60?2:d<80?3:4;
-if(t==0){const s=Math.random()<.5?EN:VN,y=pk(s);return mk(bg('इस अक्षर को पहचानो:',y),y,w3(s,y))}
-if(t==1){const s=Math.random()<.4?EN:VN,i=R(0,s.length-2);return mk(`“${s[i]}” के बाद कौन सा अक्षर आता है?`,s[i+1],w3(s,s[i+1]))}
-if(t==2){const x=pk(VN),r=VW.includes(x)?'स्वर':'व्यंजन';return mk(`“${x}” क्या है?`,r,[r=='स्वर'?'व्यंजन':'स्वर','मात्रा','अंक'])}
-if(t==3){const c=pk(CO.slice(0,24)),m=pk(MT);return mk(bg('जोड़ो:',`${c} + ${m}`),c+m,w3(MT,m).map(x=>c+x))}
-const i=R(0,VN.length-3);return mk(`“${VN[i]}” और “${VN[i+2]}” के बीच कौन सा अक्षर आता है?`,VN[i+1],sh(VN.filter(x=>![VN[i],VN[i+1],VN[i+2]].includes(x))).slice(0,3))};
+# ऐप { अधिकतम चौड़ाई : 520 px ; मार्जिन : 0  ऑटो ; पैडिंग : 14 px  14 px  40 px }
+h1 { फ़ॉन्ट आकार : 30 px ; मार्जिन : 6 px  0  2 px ; फ़ॉन्ट भार : 800 } h2 { फ़ॉन्ट आकार : 22 px ; मार्जिन : 10 px  0  6 px }
+p { मार्जिन : 0  0  10 px ; रंग : var ( --mut ) }
+.bar { display : flex ; align - items : center ; gap : 8px ; margin - bottom : 10px } .bar .sp { flex : 1 }​
+.chip { background : var ( --card ) ; border : 2 px solid var ( --line ) ; border-radius : 99 px ; padding : 2 px 12 px ; font-weight : 700 ; font -size : 16 px }   
+बटन { फ़ॉन्ट : इनहेरिट ; रंग : इनहेरिट ; कर्सर : पॉइंटर }
+.btn { background : var ( --pri ) ; color :#fff; border : 0 ; border-radius : 16 px ; padding : 10 px 18 px ; font-weight : 800 ; font-size : 18 px ; width : 100 % ; margin -top : 10 px } 
+
+
+
+
+sub{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:3px solid var(--line);border-left:10px solid var(--c);border-radius:18px;padding:10px 14px;margin-bottom:10px;font-weight:800;font-size:20px}
+sub small{display:block;font-weight:500;color:var(--mut);font-size:14px}.sub .em{font-size:32px}
+lv{aspect-ratio:1;border-radius:16px;border:3px solid var(--line);background:var(--card);font-weight:800;font-size:20px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+lv small{font-size:11px;letter-spacing:1px}.lv.cur{border-color:var(--c);background:var(--c);color:#fff}.lv.done{border-color:var(--ok)}.lv:disabled{opacity:.45;cursor:default}
+tier{margin:14px 0 6px;font-weight:800;color:var(--mut);font-size:15px}
+prog{height:12px;background:var(--cell);border-radius:9px;overflow:hidden;margin:6px 0 14px}.prog i{display:block;height:100%;background:var(--c);transition:width .3s}
+.q{पृष्ठभूमि:var(--कार्ड);बॉर्डर:3px ठोस var(--लाइन);बॉर्डर-त्रिज्या:20px;पैडिंग:18px;फ़ॉन्ट-आकार:24px;फ़ॉन्ट-भार:800;पाठ-संरेखण:केंद्र;मार्जिन-नीचे:12px;न्यूनतम-ऊंचाई:90px;प्रदर्शन:फ्लेक्स;आइटम-संरेखण:केंद्र;सामग्री को न्यायसंगत बनाना:केंद्र}q{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:18px;font-size:24px;font-weight:800;text-align:center;margin-bottom:12px;min-height:90px;display:flex;align-items:center;justify-content:center}
+.opt{display:block;width:100%;background:var(--card);border:3px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;font-size:22px;font-weight:700}opt{display:block;width:100%;background:var(--card);border:3px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;font-size:22px;font-weight:700}
+.opt.ok{border-color:var(--ok);background:var(--ok);color:#fff}.opt.bad{border-color:var(--bad);background:var(--bad);color:#fff}opt.ok{border-color:var(--ok);background:var(--ok);color:#fff}.opt.bad{border-color:var(--bad);background:var(--bad);color:#fff}
+.big{font-size:64px;text-align:center;margin:10px 0}.c{text-align:center}big{font-size:64px;text-align:center;margin:10px 0}.c{text-align:center}
+.pal{display:flex;gap:8px;justify-content:center;margin:10px 0;flex-wrap:wrap}.pal button{width:36px;height:36px;border-radius:50%;border:3px solid var(--line)}.pal button.on{border-color:var(--ink);transform:scale(1.15)}pal{display:flex;gap:8px;justify-content:center;margin:10px 0;flex-wrap:wrap}.pal button{width:36px;height:36px;border-radius:50%;border:3px solid var(--line)}.pal button.on{border-color:var(--ink);transform:scale(1.15)}
+svg{width:100%;max-width:340px;display:block;margin:0 auto}svg पथ,svg वृत्त{stroke:var(--ink);stroke-width:1;cursor:pointer}{width:100%;max-width:340px;display:block;margin:0 auto}svg path,svg circle{stroke:var(--ink);stroke-width:1;cursor:pointer}
+</style></head><body><div id="app"></div>><body><div id="app"></div>
+<script>script>
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]); R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+const SUBS=[{id:'a',n:'अक्षर पहचान',d:'स्वर, व्यंजन, मात्रा, A–Z',e:'🔤',c:'#ef6a3f'},{id:'b',n:'गिनती और जोड़',d:'गिनो, जोड़ो, घटो',e:'🔢',c:'#3b82f6'},{id:'c',n:'जानवर और उनकी आवाज',d:'कौन क्या बोलता है',e:'🐶',c:'#16a34a'},{id:'d',n:'आकार और रंग पहचान',d:'आकृतियां, रंग, रंग मिलाना',e:'🔺',c:'#d98a06'},{id:'e',n:'शब्द बनाओ',d:'टुकड़े जोड़ो, खाली जगह भरो',e:'🧱',c:'#0ea5c4'},{id:'f',n:'गणित का चैंपियन',d:'पहाड़े, भाग, भिन्न, प्रतिशत, BODMAS',e:'🏆',c:'#2563eb'},{id:'g',n:'दिमागी पहेली',d:'श्रृंखला, वर्गी  कारण, तर्क',e:'🧠',c:'#a855f7'},{id:'h',n:'तर्क और पहेली',d:'सादृश्य, कोड, दिशा, एस्केप रूम',e:'🔐',c:'#ec4899'}];SUBS=[{id:'a',n:'अक्षर पहचान',d:'स्वर, व्यंजन, मात्रा, A–Z',e:'🔤',c:'#ef6a3f'},{id:'b',n:'गिनती और जोड़',d:'गिनो, जोड़ो, घटाओ',e:'🔢',c:'#3b82f6'},{id:'c',n:'जानवर और उनकी आवाज़',d:'कौन क्या बोलता है',e:'🐶',c:'#16a34a'},{id:'d',n:'आकार और रंग पहचान',d:'आकृतियाँ, रंग, रंग मिलाना',e:'🔺',c:'#d98a06'},{id:'e',n:'शब्द बनाओ',d:'टुकड़े जोड़ो, खाली जगह भरो',e:'🧱',c:'#0ea5c4'},{id:'f',n:'गणित का चैंपियन',d:'पहाड़े, भाग, भिन्न, प्रतिशत, BODMAS',e:'🏆',c:'#2563eb'},{id:'g',n:'दिमागी पहेली',d:,e:'🧠',c:'#a855f7'},{id:'h',n:'Reasoning और Puzzle',d:'सादृश्य, कोड, दिशा, Escape Room',e:'🔐',c:'#ec4899'}];
+let S={cls:0,pts:0,prog:{}};try{S=Object.assign(S,JSON.parse(localStorage.getItem('sk1')||'{}'))}catch(e){} S={cls:0,pts:0,prog:{}};try{S=Object.assign(S,JSON.parse(localStorage.getItem('sk1')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('sk1',JSON.stringify(S))}catch(e){}}; save=()=>{try{localStorage.setItem('sk1',JSON.stringify(S))}catch(e){}};
+let sub=null,lvl=1,Q=[],qi=0,ok=0,col='#ef4444',cells=0,filled=0; sub=null,lvl=1,Q=[],qi=0,ok=0,col='#ef4444',cells=0,filled=0;
+const pk=a=>a[R(0,a.length-1)],w3=(a,x)=>sh(a.filter(y=>y!==x)).slice(0,3),rng=(f,n)=>sh([...Array(n)].map((_,i)=>f(i+1))); pk=a=>a[R(0,a.length-1)],w3=(a,x)=>sh(a.filter(y=>y!==x)).slice(0,3),rng=(f,n)=>sh([...Array(n)].map((_,i)=>f(i+1)));
+const B=t=>t.trim().split('\n').map(l=>l.split('|')); B=t=>t.trim().split('\n').map(l=>l.split('|'));
+const mk=(q,c,w)=>{const o=sh([c,...w]);return{q,o,a:o.indexOf(c)}}; mk=(q,c,w)=>{const o=sh([c,...w]);return{q,o,a:o.indexOf(c)}};
+const nums=(c,x=[])=>{const s=new Set(x.filter(v=>v!==c&&v>=0));while(s.size<3){const v=c+R(-6,6);if(v!==c&&v>=0)s.add(v)}return[c,[...s].slice(0,3)]}; nums=(c,x=[])=>{const s=new Set(x.filter(v=>v!==c&&v>=0));while(s.size<3){const v=c+R(-6,6);if(v!==c&&v>=0)s.add(v)}return[c,[...s].slice(0,3)]};
+const bg=(t,x)=>`<span>${t}<br><b style="font-size:64px;line-height:1.1">${x}</b></span>`; bg=(t,x)=>`<span>${t}<br><b style="font-size:64px;line-height:1.1">${x}</b></span>`;
+const VN=[...'अइइउउएऐओऔकखगघछज्झठ्ठदठ्ठदधनपफबभ्मयरलवषसह'],VW=VN.slice(0,10),CO=VN.slice(10),EN=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'],MT=[...'aiuuoeiou']; VN=[...'अआइईउऊएऐओऔकखगघचछजझटठडढतथदधनपफबभमयरलवशषसह'],VW=VN.slice(0,10),CO=VN.slice(10),EN=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'],MT=[...'ािीुूेैोौ'];
+const gL=d=>{const t=d<20?0:d<40?1:d<60?2:d<80?3:4; gL=d=>{const t=d<20?0:d<40?1:d<60?2:d<80?3:4;
+if(t==0){const s=Math.random()<.5?EN:VN,y=pk(s);return mk(bg('इस अक्षर को पहचानो:',y),y,w3(s,y))}(t==0){const s=Math.random()<.5?EN:VN,y=pk(s);return mk(bg('इस अक्षर को पहचानो:',y),y,w3(s,y))}
+if(t==1){const s=Math.random()<.4?EN:VN,i=R(0,s.length-2);return mk(```${s[i]}'' के बाद कौन सा अक्षर आता है?`,s[i+1],w3(s,s[i+1]))}(t==1){const s=Math.random()<.4?EN:VN,i=R(0,s.length-2);return mk(`“${s[i]}” के बाद कौन सा अक्षर आता है?`,s[i+1],w3(s,s[i+1]))}
+if(t==2){const x=pk(VN),r=VW.includes(x)?'swar':'व्यंजन';return mk(``${x}'' क्या है?`,r,[r=='स्वर'?'व्यंजन':'स्वर','मात्रा','अंक'])}(t==2){const x=pk(VN),r=VW.includes(x)?'स्वर':'व्यंजन';return mk(`“${x}” क्या है?`,r,[r=='स्वर'?'व्यंजन':'स्वर','मात्रा','अंक'])}
+if(t==3){const c=pk(CO.slice(0,24)),m=pk(MT);return mk(bg('जोड़ो:',`${c} + ${m}`),c+m,w3(MT,m).map(x=>c+x))}(t==3){const c=pk(CO.slice(0,24)),m=pk(MT);return mk(bg('जोड़ो:',`${c} + {m}`),c+m,w3(MT,m).map(x=>c+x))}
+const i=R(0,VN.length-3);return mk(`“${VN[i]}” और “${VN[i+2]}” के बीच कौन सा अक्षर आता है?
 const FR=['🍎','🍌','🍇','🐟','⭐','🎈','🚗','🌸'];
 const gC=d=>{const e=pk(FR);
 if(d<35){const n=R(1,Math.min(12,3+d/4|0)),[c,w]=nums(n);return mk(bg('कितने हैं?',e.repeat(n)),c,w.map(v=>v||n+7))}
-if(d<65){const a=R(1,2+d/12|0),b=R(1,2+d/12|0),[c,w]=nums(a+b);return mk(`${e.repeat(a)} + ${e.repeat(b)} = ?`,c,w)}
-if(d<85){let a=R(10,60),b=R(5,39);if(Math.random()<.5){const[c,w]=nums(a+b);return mk(`${a} + ${b} = ?`,c,w)}if(a<b)[a,b]=[b,a];const[c,w]=nums(a-b);return mk(`${a} − ${b} = ?`,c,w)}
-const a=R(100,500),b=R(50,400),[c,w]=nums(a+b);return mk(`${a} + ${b} = ?`,c,w)};
-const AN=[['🐶','कुत्ता','भौं-भौं','घरेलू जानवर'],['🐱','बिल्ली','म्याऊँ','घरेलू जानवर'],['🐄','गाय','म्मा','घरेलू जानवर'],['🐴','घोड़ा','हिनहिनाना','घरेलू जानवर'],['🐐','बकरी','में-में','घरेलू जानवर'],['🐓','मुर्गा','कुकड़ू-कूँ','पक्षी'],['🦆','बतख','क्वैक-क्वैक','पक्षी'],['🦜','तोता','टें-टें','पक्षी'],['🐦','कोयल','कुहू-कुहू','पक्षी'],['🦁','शेर','दहाड़','जंगली जानवर'],['🐘','हाथी','चिंघाड़','जंगली जानवर'],['🐒','बंदर','खी-खी','जंगली जानवर'],['🐍','साँप','फुफकार','जंगली जानवर'],['🐸','मेंढक','टर्र-टर्र','जलीय/उभयचर जीव']],HB=['घरेलू जानवर','जंगली जानवर','पक्षी','जलीय/उभयचर जीव'];
+
+
+
+const AN=[['🐶','कुत्ता','भौं-भौं','घरेलू जानवर'],['🐱','बिल्ली','म्याऊँ','घरेलू जानवर'],['🐄','गाय','म्मा','घरेलू जानवर'],['🐴','घोड़ा','हिनहिनाना','घरेलू जानवर'],['🐐','बकरी','में-में','घरेलू जानवर'],['🐓','मुर्गा','कुकड़ू-कूँ','पक्षी'],['🦆','बतख','क्वैक-क्वैक','पक्षी'],['🦜','तोता','टें-टें','पक्षी'],['🐦','कोयल','कुहू-कुहू','पक्षी'],['🦁','शेर','दहाड़','जंगली जानवर'],['🐘','हाथी','चिंघाड़','जंगली जानवर'],['🐒','बंदर','खी-खी','जंगली जानवर'],['🐍','साँप','फुफकार','जंगली जानवर'],['🐸','मेंढक','टर्र-टर्र',
 const gA=d=>{const p=pk(AN);
-if(d<35)return mk(`${p[0]} की आवाज़ क्या है?`,p[2],w3(AN.map(x=>x[2]),p[2]));
-if(d<65||Math.random()<.4)return mk(`“${p[2]}” आवाज़ कौन करता है?`,p[0]+' '+p[1],w3(AN,p).map(x=>x[0]+' '+x[1]));
-return mk(`${p[0]} ${p[1]} किस समूह में आता है?`,p[3],w3(HB,p[3]))};
+if(d<35)return mk(`${p[0]} की आवाज़ क्या है?
+if(d<65||Math.random()<.4)return mk(`“${p[2]}” आवाज़ कौन करता है?
+return mk(`${p[0]} ${p[1]} किस समूह में आता है?
 const COL=[['लाल','#e53935'],['नीला','#1e88e5'],['हरा','#43a047'],['पीला','#fdd835'],['नारंगी','#fb8c00'],['बैंगनी','#8e24aa'],['गुलाबी','#ec407a'],['भूरा','#795548'],['काला','#212121']],SH=[['वृत्त',0],['त्रिभुज',3],['वर्ग',4],['पंचभुज',5],['षट्भुज',6],['अष्टभुज',8]],MX=[['लाल + पीला','नारंगी'],['नीला + पीला','हरा'],['लाल + नीला','बैंगनी'],['लाल + सफ़ेद','गुलाबी']];
 const sv=(n,c)=>{let s;if(!n)s=`<circle cx="40" cy="40" r="34" fill="${c}"/>`;else s=`<polygon fill="${c}" points="${[...Array(n)].map((_,i)=>{const a=-Math.PI/2+Math.PI/n+i*2*Math.PI/n;return(40+36*Math.cos(a)).toFixed(1)+','+(40+36*Math.sin(a)).toFixed(1)}).join(' ')}"/>`;return`<svg viewBox="0 0 80 80" style="width:90px;height:90px">${s}</svg>`};
-const gD=d=>{const c=pk(COL),s=pk(SH),s2=pk(SH.slice(1));
-if(d<30)return mk(bg('यह कौन सा रंग है?',sv(0,c[1])),c[0],w3(COL.map(x=>x[0]),c[0]));
-if(d<55)return mk(bg('यह कौन सा आकार है?',sv(s[1],c[1])),s[0],w3(SH.map(x=>x[0]),s[0]));
-if(d<80)return mk(bg('इस आकार की कितनी भुजाएँ हैं?',sv(s2[1],c[1])),s2[1],w3(SH.slice(1).map(x=>x[1]),s2[1]));
+ gD=d=>{const c=pk(COL),s=pk(SH),s2=pk(SH.slice(1));
+(d<30)return mk(bg('यह कौन सा रंग है?',sv(0,c[1])),c[0],w3(COL.map(x=>x[0]),c[0]));
+(d<55)return mk(bg('यह कौन सा आकार है?',sv(s[1],c[1])),s[0],w3(SH.map(x=>x[0]),s[0]));
+(d<80)return mk(bg('इस आकार की कितनी भुजाएँ हैं?',sv(s2[1],c[1])),s2[1],w3(SH.slice(1).map(x=>x[1]),s2[1]));
 if(Math.random()<.5){const m=pk(MX);return mk(`${m[0]} = ?`,m[1],w3(MX.map(x=>x[1]),m[1]))}
 return mk(bg('इस आकार में कितने कोने हैं?',sv(s2[1],c[1])),s2[1],w3(SH.slice(1).map(x=>x[1]),s2[1]))};
 const PT=[['हा','थी','🐘'],['से','ब','🍎'],['मछ','ली','🐟'],['के','ला','🍌'],['कु','त्ता','🐶'],['चाँ','द','🌙'],['ता','रा','⭐'],['तो','ता','🦜'],['अं','गूर','🍇'],['प','तंग','🪁'],['क','छुआ','🐢'],['शे','र','🦁'],['फू','ल','🌸'],['पे','ड़','🌳']],EW=['CAT','DOG','SUN','BALL','FISH','TREE','APPLE','HOUSE','ORANGE','ELEPHANT','BANANA','COMPUTER'];
